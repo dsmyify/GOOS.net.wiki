@@ -15,15 +15,16 @@ An application that watches online auctions and automatically bids slightly high
 The protocol for messages between a bidder and an auction house is simple.
 
 **Bidders send commands, which can be:**
-Join: A bidder joins an auction. The sender of the message identifies the bidder, and the id identifies the item.
 
-Bid: A bidder sends a bidding price to the auction.
+_Join_: A bidder joins an auction. The sender of the message identifies the bidder, and the id identifies the item.
+
+_Bid_: A bidder sends a bidding price to the auction.
 
 **Auctions send events, which can be:**
-Price: An auction reports the currently accepted price. This event also includes the minimum increment that the next bid must be raised by, and the name of bidder who bid this price. The auction will send this event to a bidder when
-it joins and to all bidders whenever a new bid has been accepted.
 
-Close: An auction announces that it has closed. The winner of the last price event has won the auction.
+_Price_: An auction reports the currently accepted price. This event also includes the minimum increment that the next bid must be raised by, and the name of bidder who bid this price. The auction will send this event to a bidder when it joins and to all bidders whenever a new bid has been accepted.
+
+_Close_: An auction announces that it has closed. The winner of the last price event has won the auction.
 
 **To Do List**
 
