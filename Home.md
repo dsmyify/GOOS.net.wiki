@@ -11,12 +11,24 @@ An application that watches online auctions and automatically bids slightly high
 * Auction: is a process for managing bids for an item.
 * Auction house: is an institution that hosts auctions.
 
+## The Auction Protocol
+The protocol for messages between a bidder and an auction house is simple.
 
+**Bidders send commands, which can be:**
+Join: A bidder joins an auction. The sender of the message identifies the bidder, and the id identifies the item.
 
+Bid: A bidder sends a bidding price to the auction.
 
+**Auctions send events, which can be:**
+Price: An auction reports the currently accepted price. This event also includes the minimum increment that the next bid must be raised by, and the name of bidder who bid this price. The auction will send this event to a bidder when
+it joins and to all bidders whenever a new bid has been accepted.
+
+Close: An auction announces that it has closed. The winner of the last price event has won the auction.
+
+**To Do List**
 
 **Single item: join, lose without bidding**
-This is our starting case where we put together the core infrastructure; it is the subject of Chapter 10.
+This is our starting case where we put together the core infrastructure
 
 **Single item: join, bid, and lose**
 Add bidding to the basic connectivity.
